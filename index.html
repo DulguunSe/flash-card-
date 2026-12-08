@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Монгол бичгийн үе — цахим флаш карт</title>
+  <meta name="description" content="Цахим флаш карт болон интерактив дасгал ашиглан үндэсний бичгийн үеийг таньж, үгийн санг нэмэгдүүлэх веб апп.">
+  <meta name="theme-color" content="#d6409f">
+  <link rel="icon" href="assets/glyphs/g001.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Үндсэн хэсэг рүү шилжих</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Нүүр хуудас">
+      <span class="brand-mark mong" aria-hidden="true">ᠪᠢᠴᠢᠭ</span>
+      <span class="brand-text">
+        <strong>Үе таних</strong>
+        <small>Монгол бичгийн флаш карт</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Үндсэн цэс">
+      <a href="#/" data-nav="home"><span class="ico" aria-hidden="true">🏠</span><span>Нүүр</span></a>
+      <a href="#/cards" data-nav="cards"><span class="ico" aria-hidden="true">🃏</span><span>Флаш карт</span></a>
+      <a href="#/practice" data-nav="practice"><span class="ico" aria-hidden="true">🎯</span><span>Дасгал</span></a>
+      <a href="#/words" data-nav="words"><span class="ico" aria-hidden="true">📚</span><span>Үгийн сан</span></a>
+      <a href="#/progress" data-nav="progress"><span class="ico" aria-hidden="true">📈</span><span>Ахиц</span></a>
+      <a href="#/method" data-nav="method"><span class="ico" aria-hidden="true">🧭</span><span>Арга зүй</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="main" tabindex="-1"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
