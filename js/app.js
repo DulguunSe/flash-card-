@@ -74,10 +74,10 @@
       <section class="hero">
         <div>
           <h1>Монгол бичгийн үеийг тоглож суралцъя</h1>
-          <p class="lead">Цахим флаш карт болон интерактив дасгал ашиглан үндэсний бичгийн <b>${CARDS.length}</b> үеийн хэлбэрийг үгийн эхэнд, дунд, адагт нь таньж, <b>${WORDS.length}</b> үгээр үгийн сангаа нэмэгдүүлээрэй.</p>
+          <p class="lead">Монгол бичгийн <b>${CARDS.length}</b> үе үгийн эхэнд, дунд, адагт ямар хэлбэртэй бичигддэгийг карт эргүүлж, дасгал хийж сурцгаая. Тэгээд <b>${WORDS.length}</b> шинэ үгээр үгийн сангаа баяжуулаарай.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#/cards">🃏 Флаш карт эхлүүлэх</a>
-            <a class="btn btn-lg" href="#/practice">🎯 Дасгал хийх</a>
+            <a class="btn btn-primary btn-lg" href="#/cards">🃏 Картаа эргүүлж эхлэх</a>
+            <a class="btn btn-lg" href="#/practice">🎯 Өөрийгөө шалгах</a>
           </div>
         </div>
         <div class="hero-art">
@@ -88,17 +88,17 @@
       <div class="stats">
         <div class="stat"><b>${seen}/${CARDS.length}</b><span>Үзсэн карт</span></div>
         <div class="stat"><b>${mastered}</b><span>Цээжилсэн үе</span></div>
-        <div class="stat"><b>${best}%</b><span>Дасгалын шилдэг оноо</span></div>
-        <div class="stat"><b>${Store.streak} 🔥</b><span>Дараалсан өдөр</span></div>
+        <div class="stat"><b>${best}%</b><span>Хамгийн сайн дүн</span></div>
+        <div class="stat"><b>${Store.streak} 🔥</b><span>Өдөр тасралтгүй</span></div>
       </div>
-      <h2 class="section-title">Суралцах дараалал</h2>
+      <h2 class="section-title">Хэрхэн суралцах вэ?</h2>
       <div class="steps">
-        <a class="step" href="#/cards"><h3>Таних</h3><p>Картын урд талын зураасны нэрсийг уншаад ямар үе болохыг таамагла.</p></a>
-        <a class="step" href="#/cards"><h3>Шалгах</h3><p>Картыг эргүүлж үгийн хаана бичигддэг, ямар үе болохыг шалга.</p></a>
-        <a class="step" href="#/practice"><h3>Бататгах</h3><p>Сонгох, хос олох, байрлал таах дасгалаар мэдлэгээ бэхжүүл.</p></a>
-        <a class="step" href="#/words"><h3>Хэрэглэх</h3><p>Үеүдээс үг бүтээж, монгол бичгээр унших үгийн сангаа тэлэх.</p></a>
+        <a class="step" href="#/cards"><h3>Таних</h3><p>Картын урд талд бичсэн зураасны нэрсийг уншаад ямар үе болохыг таагаад үз.</p></a>
+        <a class="step" href="#/cards"><h3>Шалгах</h3><p>Картаа эргүүлээд зөв таасан эсэхээ шалга. Үгийн хаана бичигддэгийг нь давхар хараарай.</p></a>
+        <a class="step" href="#/practice"><h3>Бататгах</h3><p>Сонголттой асуулт, хос олох, байрлал таах дасгалаар мэдсэнээ бататга.</p></a>
+        <a class="step" href="#/words"><h3>Хэрэглэх</h3><p>Үеүдээ нийлүүлж үг бүтээ, монгол бичгээр уншдаг үгээ олшруул.</p></a>
       </div>
-      <h2 class="section-title">Үсгийн бүлгүүд</h2>
+      <h2 class="section-title">Бүлгээр нь үзэх</h2>
       <div class="chips" style="flex-wrap:wrap">
         ${GROUPS.map((g) => `<a class="chip" href="#/cards?group=${g.key}">${esc(g.label)} · ${CARDS.filter((c) => c.group === g.key).length}</a>`).join('')}
         <a class="chip" href="#/strokes">✏️ Бичгийн зураасны нэрс</a>
@@ -136,16 +136,16 @@
 
     main.innerHTML = `
       <div class="page-head">
-        <div><h1>Флаш карт</h1><p class="muted small">Урд талын зураасны нэрсийг уншиж, үеийг таамаглаад картаа эргүүлээрэй.</p></div>
+        <div><h1>Флаш карт</h1><p class="muted small">Урд талын зураасны нэрсийг уншаад ямар үе болохыг дотроо таагаарай. Тэгээд картаа эргүүлж шалга.</p></div>
       </div>
       <div class="fc-wrap">
         <div class="fc-stage" id="fc-stage"></div>
         <aside class="fc-side">
           <div class="panel">
             <details class="filters" id="fc-filters" ${window.innerWidth > 960 ? 'open' : ''}>
-      <summary id="fc-summary">Шүүлтүүр</summary>
-      ${st.ids ? `<div class="note" style="margin-bottom:12px">Алдсан ${st.ids.length} картаа давтаж байна. <a href="#/cards">Бүх карт руу буцах</a></div>` : ''}
-      ${st.stroke ? `<div class="note" style="margin-bottom:12px">«${esc(st.stroke)}» зураастай үеүд. <a href="#/cards">Шүүлтүүр арилгах</a></div>` : ''}
+      <summary id="fc-summary">Юуг үзэх вэ?</summary>
+      ${st.ids ? `<div class="note" style="margin-bottom:12px">Алдсан ${st.ids.length} картаа дахин үзэж байна. <a href="#/cards">Бүх картыг үзэх</a></div>` : ''}
+      ${st.stroke ? `<div class="note" style="margin-bottom:12px">«${esc(st.stroke)}» зураастай үеүдийг үзэж байна. <a href="#/cards">Бүх картыг үзэх</a></div>` : ''}
       <div class="label">Үсгийн бүлэг</div>
       <div class="chips" id="fc-groups" role="group" aria-label="Үсгийн бүлэг">
         <button class="chip" data-group="all">Бүгд</button>
@@ -153,15 +153,15 @@
       </div>
       <div class="toolbar" style="margin-top:12px;flex-direction:column;align-items:stretch">
         <div>
-          <div class="label">Үгийн аль хэсэгт</div>
+          <div class="label">Үгийн хаана бичигдэх</div>
           <div class="seg" id="fc-pos" role="group" aria-label="Байрлал">
             <button data-pos="all">Бүгд</button><button data-pos="s">Эхэнд</button><button data-pos="m">Дунд</button><button data-pos="e">Адагт</button>
           </div>
         </div>
         <div>
-          <div class="label">Горим</div>
+          <div class="label">Аль картуудыг</div>
           <div class="seg" id="fc-mode" role="group" aria-label="Горим">
-            <button data-mode="all">Бүх карт</button><button data-mode="learn">Цээжлээгүй</button>
+            <button data-mode="all">Бүгдийг</button><button data-mode="learn">Цээжлээгүйг</button>
           </div>
         </div>
         <button class="btn" id="fc-shuffle" aria-pressed="false">🔀 Холих</button>
@@ -170,11 +170,11 @@
           </div>
           <div class="panel hide-mobile">
             <h3>Лейтнерийн хайрцаг</h3>
-            <p class="small muted">«Мэдлээ» дарахад карт дараагийн хайрцагт шилжинэ, «Давтах» дарахад 1-р хайрцагт буцна. 3-р хайрцгаас дээш = цээжилсэн.</p>
+            <p class="small muted">«Мэдлээ» гэвэл карт дараагийн хайрцаг руу ахина. «Давтах» гэвэл 1-р хайрцагтаа буцна. 3-р хайрцагт хүрсэн картыг цээжилсэнд тооцно.</p>
             <div class="boxes" id="fc-boxes"></div>
           </div>
           <div class="panel small hide-mobile">
-            <h3>Товчлуур</h3>
+            <h3>Гарын товч</h3>
             <div><span class="kbd">Space</span> эргүүлэх</div>
             <div><span class="kbd">←</span> <span class="kbd">→</span> өмнөх / дараах</div>
             <div><span class="kbd">1</span> давтах · <span class="kbd">2</span> мэдлээ</div>
@@ -191,7 +191,7 @@
       $('#fc-shuffle').setAttribute('aria-pressed', st.order === 'shuffle');
       $('#fc-shuffle').classList.toggle('btn-dark', st.order === 'shuffle');
       const parts = [st.group === 'all' ? 'Бүх үсэг' : groupOf(st.group).label, st.pos === 'all' ? 'бүх байрлал' : POS_SHORT[st.pos], st.mode === 'learn' ? 'цээжлээгүй' : '', st.order === 'shuffle' ? 'холисон' : ''];
-      $('#fc-summary').textContent = 'Шүүлтүүр: ' + parts.filter(Boolean).join(' · ');
+      $('#fc-summary').textContent = 'Үзэж буй: ' + parts.filter(Boolean).join(' · ');
     }
     function renderBoxes() {
       const pool = st.list.length ? st.list : CARDS;
@@ -204,8 +204,8 @@
       renderBoxes();
       if (!st.list.length) {
         stage.innerHTML = `<div class="panel empty">
-          ${st.mode === 'learn' ? '🎉 Энэ бүлгийн бүх картыг цээжилсэн байна!' : 'Сонгосон шүүлтүүрт тохирох карт алга.'}
-          <div style="margin-top:12px"><button class="btn" id="fc-reset">Шүүлтүүрийг арилгах</button></div></div>`;
+          ${st.mode === 'learn' ? '🎉 Энэ бүлгийн бүх картыг цээжилчихжээ. Ёстой гоё!' : 'Ийм карт олдсонгүй. Өөр бүлэг, байрлал сонгоод үзээрэй.'}
+          <div style="margin-top:12px"><button class="btn" id="fc-reset">Бүх картыг харуулах</button></div></div>`;
         $('#fc-reset').onclick = () => { st.group = 'all'; st.pos = 'all'; st.mode = 'all'; st.stroke = ''; st.ids = null; syncFilters(); buildList(); renderCard(); };
         return;
       }
@@ -264,9 +264,9 @@
     function grade(know) {
       const c = st.list[st.i];
       if (know) Store.know(c.id); else Store.again(c.id);
-      toast(know ? `✓ ${c.sound} — ${Store.box(c.id)}-р хайрцагт` : `↺ ${c.sound} — дахин давтана`);
+      toast(know ? `✓ Сайн байна! «${c.sound}» ${Store.box(c.id)}-р хайрцагт ахилаа` : `↺ «${c.sound}» удахгүй дахиад гарч ирнэ`);
       if (st.i < st.list.length - 1) move(1);
-      else { st.flipped = false; renderCard(); toast('🎉 Багц дууслаа!'); }
+      else { st.flipped = false; renderCard(); toast('🎉 Бүх картаа үзэж дууслаа!'); }
     }
     function addSwipe(el) {
       let x0 = null;
@@ -299,29 +299,29 @@
   // ДАСГАЛЫН ЦЭС
   // =========================================================
   const QUIZ_TYPES = {
-    glyph: { emoji: '🔍', title: 'Үеийг тань', desc: 'Монгол бичгийн үсгийг хараад ямар үе болохыг сонго.', tag: 'Таних' },
-    strokes: { emoji: '✏️', title: 'Зураасаар тань', desc: '«Би ямар үе вэ?» — зураасны нэрсийг уншаад тохирох үсгийг сонго.', tag: 'Флаш картын урд тал' },
-    sound: { emoji: '🔤', title: 'Үсгийг ол', desc: 'Үе болон байрлалыг уншаад зөв хэлбэрийг сонго.', tag: 'Хэлбэр ялгах' },
-    position: { emoji: '📍', title: 'Хаана бичигдэх вэ?', desc: 'Үсгийн хэлбэрийг хараад үгийн эхэнд, дунд, адагт аль нь болохыг тааж хэл.', tag: 'Байрлал' },
-    word: { emoji: '📖', title: 'Үг унших', desc: 'Монгол бичгээр бичсэн үгийг уншаад утгыг нь сонго.', tag: 'Үгийн сан' },
-    wordpick: { emoji: '🖼️', title: 'Үгийг монгол бичгээр ол', desc: 'Зураг, кирилл үгэнд тохирох монгол бичгийн үгийг сонго.', tag: 'Үгийн сан' },
+    glyph: { emoji: '🔍', title: 'Үеийг тань', desc: 'Үсгийн хэлбэрийг хараад аль үе болохыг сонгоорой.', tag: 'Таних' },
+    strokes: { emoji: '✏️', title: 'Зураасаар тань', desc: 'Картын урд талынх шиг «Би ямар үе вэ?» гэж асууна. Зураасны нэрсийг уншаад таарах үсгийг ол.', tag: 'Флаш картын урд тал' },
+    sound: { emoji: '🔤', title: 'Үсгийг ол', desc: 'Үе, байрлалыг нь уншаад зөв хэлбэрийг нь олоорой.', tag: 'Хэлбэр ялгах' },
+    position: { emoji: '📍', title: 'Хаана бичигдэх вэ?', desc: 'Хэлбэрийг нь хараад үгийн эхэнд үү, дунд уу, адагт уу гэдгийг таа.', tag: 'Байрлал' },
+    word: { emoji: '📖', title: 'Үг унших', desc: 'Монгол бичгээр бичсэн үгийг уншаад юу гэсэн үг болохыг ол.', tag: 'Үгийн сан' },
+    wordpick: { emoji: '🖼️', title: 'Үгийг монгол бичгээр ол', desc: 'Зураг, кирилл үгийг хараад монгол бичгээр нь ол.', tag: 'Үгийн сан' },
   };
 
   function practice() {
     const groupChips = `<button class="chip" data-group="all" aria-pressed="true">Бүх үсэг</button>${GROUPS.map((g) => `<button class="chip" data-group="${g.key}" aria-pressed="false">${esc(g.label)}</button>`).join('')}`;
     main.innerHTML = `
-      <div class="page-head"><div><h1>Интерактив дасгал</h1><p class="muted">Дасгал бүр 10 асуулттай. Алдсан үеүдээ флаш картаар давтах боломжтой.</p></div></div>
+      <div class="page-head"><div><h1>Дасгал хийцгээе</h1><p class="muted">Дасгал бүр 10 асуулттай. Алдсан үеүдээ дараа нь флаш картаар давтаж болно.</p></div></div>
       <div class="label">Аль бүлгийн үсгээр дасгал хийх вэ?</div>
       <div class="chips" id="pr-groups" style="margin-bottom:20px">${groupChips}</div>
       <h2>Үе таних</h2>
       <div class="modes" style="margin-bottom:28px">
         ${['glyph', 'strokes', 'sound', 'position'].map((k) => modeCard(k, `#/quiz/${k}`)).join('')}
-        <a class="mode" data-href="#/match"><span class="emoji">🧩</span><h3>Хос олох</h3><p>Монгол бичгийн үсгийг үе, байрлалтай нь холбож хосыг ол.</p><span class="tagline">Тоглоом</span></a>
+        <a class="mode" data-href="#/match"><span class="emoji">🧩</span><h3>Хос олох</h3><p>Үсэг бүрийг өөрийнх нь үе, байрлалтай хослуул.</p><span class="tagline">Тоглоом</span></a>
       </div>
       <h2>Үгийн сан</h2>
       <div class="modes">
         ${['word', 'wordpick'].map((k) => modeCard(k, `#/quiz/${k}`)).join('')}
-        <a class="mode" data-href="#/build"><span class="emoji">🧱</span><h3>Үг бүтээх</h3><p>Үеүдийг зөв дарааллаар сонгож монгол бичгээр үг бүтээ.</p><span class="tagline">Үе → үг</span></a>
+        <a class="mode" data-href="#/build"><span class="emoji">🧱</span><h3>Үг бүтээх</h3><p>Үеүдийг дарааллаар нь сонгоод монгол бичгээр үг бүтээ.</p><span class="tagline">Үе → үг</span></a>
       </div>`;
     function modeCard(k, href) {
       const t = QUIZ_TYPES[k];
@@ -396,7 +396,7 @@
       const opts = shuffle([c, ...ds]);
       return {
         card: c,
-        prompt: `<div class="q">Аль нь вэ?</div><div class="sound">${esc(c.sound)}</div><div class="pos">Үгийн ${c.positions.map((p) => POS_SHORT[p]).join(', ')}</div>`,
+        prompt: `<div class="q">Зөв хэлбэрийг нь ол</div><div class="sound">${esc(c.sound)}</div><div class="pos">Үгийн ${c.positions.map((p) => POS_SHORT[p]).join(', ')}</div>`,
         cols: 4,
         options: opts.map((o) => ({ html: glyphImg(o), ok: key(o) === key(c), aria: `Сонголт` })),
         reveal: `${glyphImg(c)}<div class="grow">Зураас: ${esc(c.strokes.join(', '))}</div>`,
@@ -405,7 +405,7 @@
     if (type === 'position') {
       return {
         card: c,
-        prompt: `<div class="q">«${esc(c.sound)}» үеийн энэ хэлбэр үгийн хаана бичигдэх вэ?</div>${glyphImg(c, 'big-glyph')}`,
+        prompt: `<div class="q">«${esc(c.sound)}» үеийн энэ хэлбэр үгийн хаана бичигддэг вэ?</div>${glyphImg(c, 'big-glyph')}`,
         cols: 3,
         options: ['s', 'm', 'e'].map((p) => ({ html: `Үгийн ${POS_SHORT[p]}`, ok: c.positions.includes(p) })),
         reveal: `${glyphImg(c)}<div class="grow"><b>Үгийн ${c.positions.map((p) => POS_SHORT[p]).join(', ')}</b> — ${esc(c.strokes.join(', '))}</div>`,
@@ -420,18 +420,18 @@
     if (type === 'word') {
       return {
         word: w,
-        prompt: `<div class="q">Энэ үг юу гэсэн утгатай вэ?</div>${mong(w.mong, 'word-mong')}`,
+        prompt: `<div class="q">Энэ юу гэсэн үг вэ?</div>${mong(w.mong, 'word-mong')}`,
         cols: 2,
         options: opts.map((o) => ({ html: `${o.emoji} ${esc(o.cyr)}`, ok: o === w })),
-        reveal: `<span class="mong" style="font-size:34px;height:90px">${esc(w.mong)}</span><div class="grow"><b>${w.emoji} ${esc(w.cyr)}</b> · <i>${esc(w.latin)}</i></div><a class="btn" href="#/word/${w.id}">Үеэр задлах</a>`,
+        reveal: `<span class="mong" style="font-size:34px;height:90px">${esc(w.mong)}</span><div class="grow"><b>${w.emoji} ${esc(w.cyr)}</b> · <i>${esc(w.latin)}</i></div><a class="btn" href="#/word/${w.id}">Үеэр нь задлах</a>`,
       };
     }
     return {
       word: w,
-      prompt: `<div class="q">Монгол бичгээр аль нь вэ?</div><div class="emoji-big">${w.emoji}</div><div class="sound">${esc(w.cyr)}</div>`,
+      prompt: `<div class="q">Монгол бичгээр яаж бичдэг вэ?</div><div class="emoji-big">${w.emoji}</div><div class="sound">${esc(w.cyr)}</div>`,
       cols: 4,
       options: opts.map((o) => ({ html: mong(o.mong), ok: o === w, aria: 'Сонголт' })),
-      reveal: `<div class="grow"><b>${esc(w.cyr)}</b> — <i>${esc(w.latin)}</i></div><a class="btn" href="#/word/${w.id}">Үеэр задлах</a>`,
+      reveal: `<div class="grow"><b>${esc(w.cyr)}</b> — <i>${esc(w.latin)}</i></div><a class="btn" href="#/word/${w.id}">Үеэр нь задлах</a>`,
     };
   }
 
@@ -482,8 +482,8 @@
       else st.wrong.push(targets[st.i]);
       if (isWord) Store.answerWord(q.word.id, ok); else Store.answer(q.card.id, ok);
       $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">
-        <b>${ok ? 'Зөв! 🎉' : 'Буруу'}</b>${q.reveal}
-        <button class="btn btn-dark" id="next">${st.i + 1 < total ? 'Дараах →' : 'Дүнгээ харах'}</button></div>`;
+        <b>${ok ? pick(['Зөв! 🎉', 'Яг зөв! 🎉', 'Гоё байна! ⭐', 'Ёстой мундаг! 🎉']) : pick(['Энэ удаа таарсангүй. Зөв нь:', 'Бараг л таалаа! Зөв нь:', 'Зүгээр дээ, зөв нь:'])}</b>${q.reveal}
+        <button class="btn btn-dark" id="next">${st.i + 1 < total ? 'Дараагийнх →' : 'Дүнгээ харах'}</button></div>`;
       $('#next').onclick = next;
       $('#next').focus();
     }
@@ -499,14 +499,14 @@
         <div class="quiz panel result">
           <div class="stars" aria-label="${stars} од">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
           <div class="score">${st.score}/${total}</div>
-          <p class="muted">${pct >= .9 ? 'Гайхалтай! Чи үеүдээ сайн таньж байна.' : pct >= .6 ? 'Сайн байна! Алдсан үеүдээ дахин давтаарай.' : 'Флаш картаар дахин давтаад оролдоод үзээрэй.'}</p>
-          ${st.wrong.length ? `<h3>Алдсан ${isWord ? 'үгс' : 'үеүд'}</h3><div class="mistakes">${st.wrong.map((x) => isWord
+          <p class="muted">${pct >= .9 ? 'Гайхалтай! Чи үеүдээ үнэхээр сайн таньдаг болжээ.' : pct >= .6 ? 'Сайн байна! Алдсан хэдээ нэг давтчихвал бүр гоё болно.' : 'Зүгээр дээ, эхэндээ хүн бүр ингэдэг. Картаа нэг давтаад дахиад оролдоод үзье.'}</p>
+          ${st.wrong.length ? `<h3>Дахин харах ${isWord ? 'үгс' : 'үеүд'}</h3><div class="mistakes">${st.wrong.map((x) => isWord
             ? `<figure><span class="mong" style="font-size:30px;height:80px;margin:0 auto;display:block">${esc(x.mong)}</span><figcaption>${x.emoji} ${esc(x.cyr)}</figcaption></figure>`
             : `<figure>${glyphImg(x)}<figcaption>${esc(cardLabel(x))}</figcaption></figure>`).join('')}</div>` : ''}
           <div class="hero-actions" style="justify-content:center">
             <button class="btn btn-primary" id="again">↻ Дахин тоглох</button>
             ${st.wrong.length && !isWord ? `<a class="btn" href="#/cards?ids=${st.wrong.map((x) => x.id).join(',')}">🃏 Алдсан картаа давтах</a>` : ''}
-            <a class="btn" href="#/practice">Дасгалын цэс</a>
+            <a class="btn" href="#/practice">Өөр дасгал сонгох</a>
           </div>
         </div>`;
       $('#again').onclick = render;
@@ -537,10 +537,10 @@
     const st = { sel: null, moves: 0, done: 0, t0: Date.now(), lock: false };
     main.innerHTML = `
       <div class="page-head">
-        <div><h1>🧩 Хос олох</h1><p class="muted">Монгол бичгийн хэлбэрийг үе, байрлалтай нь холбо. · ${esc(label)}</p></div>
+        <div><h1>🧩 Хос олох</h1><p class="muted">Нэг үсгийг дараад, түүнтэй таарах үеийг дар. · ${esc(label)}</p></div>
         <div class="spacer"></div>
         <div class="small muted" id="mt-stat">Оролдлого: 0</div>
-        <a class="btn" href="#/practice">Цэс</a>
+        <a class="btn" href="#/practice">← Буцах</a>
       </div>
       <div class="match-grid" id="mt">${tiles.map((t, i) => `<button class="tile" data-i="${i}">${t.html}</button>`).join('')}</div>`;
     $('#mt').onclick = (e) => {
@@ -570,9 +570,9 @@
       main.innerHTML = `<div class="quiz panel result">
         <div class="stars">${'⭐'.repeat(st.moves <= chosen.length + 2 ? 3 : st.moves <= chosen.length * 2 ? 2 : 1)}</div>
         <div class="score">${chosen.length} хос</div>
-        <p class="muted">${st.moves} оролдлого · ${secs} секунд</p>
+        <p class="muted">Бүгдийг нь оллоо! ${st.moves} удаа оролдож, ${secs} секундэд дуусгалаа.</p>
         <div class="hero-actions" style="justify-content:center">
-          <button class="btn btn-primary" id="again">↻ Дахин тоглох</button><a class="btn" href="#/practice">Дасгалын цэс</a>
+          <button class="btn btn-primary" id="again">↻ Дахин тоглох</button><a class="btn" href="#/practice">Өөр дасгал сонгох</a>
         </div></div>`;
       $('#again').onclick = render;
     }
@@ -595,7 +595,7 @@
       main.innerHTML = `
         <div class="quiz">
           <div class="quiz-top">
-            <a class="btn btn-ghost icon-btn" href="#/practice" aria-label="Гарах">✕</a>
+            <a class="btn btn-ghost icon-btn" href="#/practice" aria-label="Дасгалаас гарах">✕</a>
             <div class="bar"><i style="width:${(st.i / list.length) * 100}%"></i></div>
             <div class="quiz-count">${st.i + 1}/${list.length}</div>
           </div>
@@ -607,7 +607,7 @@
             </div>
             <div>
               <h2>Үеүдийг дарааллаар нь сонго</h2>
-              <p class="muted small">Үгийн эхнээс эхлээд үеүдийг дээрээс доош бичих дарааллаар сонгоно. Нэг дэх үе нь <b>үгийн эхэнд</b> бичигдэх хэлбэртэй байна.</p>
+              <p class="muted small">Монгол бичгийг дээрээс доош бичдэг шүү дээ. Тиймээс эхний үеэс нь эхлээд дарааллаар нь сонгоорой. Эхний үе нь <b>үгийн эхний</b> хэлбэртэй байх ёстой.</p>
               <div class="pieces" id="bt-opts">
                 ${opts.map((p, i) => `<button class="piece" data-i="${i}">${mong(pieceForm(p.text, p.pos))}<small>${POS_SHORT[p.pos]}</small></button>`).join('')}
               </div>
@@ -635,9 +635,9 @@
       const ok = st.misses === 0;
       if (ok) st.score++;
       Store.answerWord(w.id, ok);
-      $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Алдаагүй! 🎉' : 'Бүтээлээ!'}</b>
-        <div class="grow">${esc(w.cyr)} — <i>${esc(w.latin)}</i>${ok ? '' : ` · ${st.misses} алдаа`}</div>
-        <button class="btn btn-dark" id="next">${st.i + 1 < list.length ? 'Дараах →' : 'Дүнгээ харах'}</button></div>`;
+      $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Нэг ч алдаагүй! 🎉' : 'Болчихлоо!'}</b>
+        <div class="grow">${esc(w.cyr)} — <i>${esc(w.latin)}</i>${ok ? '' : ` · ${st.misses} удаа алдсан`}</div>
+        <button class="btn btn-dark" id="next">${st.i + 1 < list.length ? 'Дараагийнх →' : 'Дүнгээ харах'}</button></div>`;
       $('#next').onclick = () => { st.i++; st.i < list.length ? show() : finish(); };
       $('#next').focus();
     }
@@ -645,7 +645,7 @@
       Store.addQuiz('build', 'Үг бүтээх', st.score, list.length);
       main.innerHTML = `<div class="quiz panel result">
         <div class="score">${st.score}/${list.length}</div>
-        <p class="muted">Алдаагүй бүтээсэн үг</p>
+        <p class="muted">үгийг нэг ч алдаагүй бүтээлээ</p>
         <div class="hero-actions" style="justify-content:center">
           <button class="btn btn-primary" id="again">↻ Дахин тоглох</button><a class="btn" href="#/words">📚 Үгийн сан</a>
         </div></div>`;
@@ -662,7 +662,7 @@
     const list = cat === 'all' ? WORDS : WORDS.filter((w) => w.cat === cat);
     main.innerHTML = `
       <div class="page-head">
-        <div><h1>Үгийн сан</h1><p class="muted">${WORDS.length} үг. Үг дээр дарж үеэр задлан, флаш карттай нь холбож үзээрэй.</p></div>
+        <div><h1>Үгийн сан</h1><p class="muted">${WORDS.length} үг байна. Аль нэг дээр нь дараад ямар үеүдээс бүтсэнийг нь хараарай.</p></div>
         <div class="spacer"></div>
         <a class="btn" href="#/quiz/word">📖 Үг унших</a><a class="btn btn-primary" href="#/build">🧱 Үг бүтээх</a>
       </div>
@@ -692,8 +692,8 @@
           <div style="font-size:56px;line-height:1">${w.emoji}</div>
           <h1 style="margin-top:8px">${esc(w.cyr)}</h1>
           <p class="muted">Галиг: <i>${esc(w.latin)}</i> · ${esc(WORD_CATEGORIES.find((c) => c.key === w.cat).label)}</p>
-          <h2>Үеэр задлах</h2>
-          <p class="small muted">Үг бүрийг флаш картын үеүдэд хуваав. Картын дүрс дээр дарж тухайн картыг нээнэ.</p>
+          <h2>Ямар үеүдээс бүтсэн бэ?</h2>
+          <p class="small muted">Энэ үгийг флаш картын үеүдэд хуваалаа. Үе дээр дарвал тэр карт нь нээгдэнэ.</p>
           <div class="piece-row">
             ${w.pieces.map((p) => {
               const c = p.card ? cardById(p.card) : null;
@@ -701,7 +701,7 @@
               return c ? `<a class="piece-card" href="#/cards?ids=${c.id}">${inner}</a>` : `<div class="piece-card">${inner}</div>`;
             }).join('')}
           </div>
-          <p class="hint" style="margin-top:16px">Тайлбар: зүүн талын дүрсийг фонтоор, баруун талыг флаш картын зургаар үзүүлэв. Бичгийн хэв маягийн ялгаатай байж болно.</p>
+          <p class="hint" style="margin-top:16px">Зүүн талынх нь компьютерийн фонт, баруун талынх нь флаш картын зураг. Бичгийн хэв маяг нь жаахан өөр харагдаж магадгүй, санаа зоволтгүй.</p>
         </div>
       </div>`;
   }
@@ -711,7 +711,7 @@
   // =========================================================
   function strokes() {
     main.innerHTML = `
-      <div class="page-head"><div><h1>Бичгийн зураасны нэрс</h1><p class="muted">Флаш картын урд талд гардаг зураасны нэрс. Нэг дээр нь дарж тухайн зураастай бүх үеийг картаар үзээрэй.</p></div></div>
+      <div class="page-head"><div><h1>Бичгийн зураасны нэрс</h1><p class="muted">Флаш картын урд талд гардаг зураасны нэрс энд байна. Аль нэг дээр нь дарвал тэр зураастай бүх үеийг картаар нь үзүүлнэ.</p></div></div>
       <div class="strokes-list">
         ${STROKES.map((s) => `<a class="stroke-item" href="#/cards?stroke=${encodeURIComponent(s.name)}">
           <b>${esc(s.name)}</b> <span class="muted small">· ${s.cards.length} үе</span>
@@ -732,35 +732,35 @@
     const weak = CARDS.filter((c) => Store.card(c.id).bad > Store.card(c.id).ok).sort((a, b) => Store.card(b.id).bad - Store.card(a.id).bad).slice(0, 12);
     const qz = Store.quizzes.slice(0, 12);
     main.innerHTML = `
-      <div class="page-head"><div><h1>Миний ахиц</h1><p class="muted">Ахиц энэ төхөөрөмжийн хөтөч дээр хадгалагдана.</p></div></div>
+      <div class="page-head"><div><h1>Миний ахиц</h1><p class="muted">Чиний ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдаж байгаа.</p></div></div>
       <div class="stats">
         <div class="stat"><b>${mastered}/${CARDS.length}</b><span>Цээжилсэн үе</span></div>
         <div class="stat"><b>${CARDS.filter((c) => Store.card(c.id).seen).length}</b><span>Үзсэн карт</span></div>
         <div class="stat"><b>${Store.quizzes.length}</b><span>Хийсэн дасгал</span></div>
-        <div class="stat"><b>${Store.streak} 🔥</b><span>Дараалсан өдөр</span></div>
+        <div class="stat"><b>${Store.streak} 🔥</b><span>Өдөр тасралтгүй</span></div>
       </div>
       <div class="grid grid-2">
-        <div class="panel"><h2>Бүлэг тус бүрээр</h2>${rows}</div>
+        <div class="panel"><h2>Бүлэг бүрээр</h2>${rows}</div>
         <div class="panel">
-          <h2>Анхаарах үеүд</h2>
+          <h2>Дахиад харах үеүд</h2>
           ${weak.length ? `<div class="mistakes" style="justify-content:flex-start">${weak.map((c) => `<figure>${glyphImg(c)}<figcaption>${esc(cardLabel(c))}</figcaption></figure>`).join('')}</div>
-            <a class="btn btn-primary" href="#/cards?ids=${weak.map((c) => c.id).join(',')}">🃏 Эдгээрийг давтах</a>`
-            : '<p class="muted">Дасгал хийхэд алдсан үеүд энд харагдана.</p>'}
+            <a class="btn btn-primary" href="#/cards?ids=${weak.map((c) => c.id).join(',')}">🃏 Эдгээрийг давтъя</a>`
+            : '<p class="muted">Дасгал дээр алдсан үеүд чинь энд цуглана. Одоохондоо хоосон байна 👍</p>'}
         </div>
       </div>
       <div class="panel" style="margin-top:16px">
         <h2>Сүүлийн дасгалууд</h2>
         ${qz.length ? `<table class="table"><thead><tr><th>Огноо</th><th>Дасгал</th><th>Оноо</th></tr></thead><tbody>
           ${qz.map((q) => `<tr><td>${new Date(q.date).toLocaleDateString('mn-MN')}</td><td>${esc(q.label)}</td><td><b>${q.score}/${q.total}</b></td></tr>`).join('')}
-          </tbody></table>` : '<div class="empty">Одоогоор дасгал хийгээгүй байна. <a href="#/practice">Дасгал эхлүүлэх</a></div>'}
+          </tbody></table>` : '<div class="empty">Одоохондоо дасгал хийгээгүй байна. <a href="#/practice">Эхний дасгалаа хийх</a></div>'}
       </div>
-      <div style="margin-top:20px" id="reset-zone"><button class="btn btn-bad" id="reset">Ахицыг бүрэн устгах</button></div>`;
+      <div style="margin-top:20px" id="reset-zone"><button class="btn btn-bad" id="reset">Ахицаа тэглэх</button></div>`;
     // Хөтчийн confirm() цонхыг зарим орчин хаадаг тул хуудсан дээрээ баталгаажуулна
     $('#reset').onclick = () => {
       $('#reset-zone').innerHTML = `<div class="note" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-        <span class="grow">Бүх ахиц (цээжилсэн карт, дасгалын түүх) устах болно. Үргэлжлүүлэх үү?</span>
-        <button class="btn btn-bad" id="reset-yes">Тийм, устгах</button><button class="btn" id="reset-no">Болих</button></div>`;
-      $('#reset-yes').onclick = () => { Store.reset(); toast('Ахицыг устгалаа'); render(); };
+        <span class="grow">Цээжилсэн карт, дасгалын түүх бүгд устаж, эхнээсээ эхэлнэ. Итгэлтэй байна уу?</span>
+        <button class="btn btn-bad" id="reset-yes">Тийм, тэглэх</button><button class="btn" id="reset-no">Болих</button></div>`;
+      $('#reset-yes').onclick = () => { Store.reset(); toast('Ахиц тэглэгдлээ. Шинээр эхэлцгээе!'); render(); };
       $('#reset-no').onclick = render;
       $('#reset-no').focus();
     };
@@ -777,28 +777,28 @@
         <p class="muted">Цахим флаш карт болон интерактив дасгал ашиглан үндэсний бичгийн үеийг таньж, үгийн санг нэмэгдүүлэх арга зүй</p>
 
         <h2>Зорилго</h2>
-        <p>Суралцагч монгол бичгийн үеийн хэлбэрийг <b>үгийн эхэнд, дунд, адагт</b> бичигдэх байрлалаар нь ялгаж таних, бичгийн зураасны нэрийг эзэмших, улмаар таньсан үеүдээ ашиглан үг унших, бүтээх замаар үгийн сангаа нэмэгдүүлэх.</p>
+        <p>Сурагч монгол бичгийн үе <b>үгийн эхэнд, дунд, адагт</b> ямар хэлбэртэй бичигддэгийг ялгаж таньдаг, бичгийн зураасны нэрийг мэддэг болно. Тэгээд таньсан үеүдээрээ үг уншиж, бүтээж байж үгийн сангаа аяндаа баяжуулна.</p>
 
         <h2>Флаш картын бүтэц</h2>
         <ul>
           <li><b>Урд тал — «Би ямар үе вэ?»</b>: тухайн хэлбэрийг бүрдүүлэх бичгийн зураасны нэрс (титэм, шүд, гэдэс, шилбэ, нум, сүүл, цацлага г.м.).</li>
           <li><b>Ар тал — хариу</b>: үгийн аль хэсэгт бичигдэх (эхэнд, дунд, адагт), ямар үе болох, монгол бичгийн дүрс.</li>
-          <li>Нийт <b>${CARDS.length}</b> карт, <b>${GROUPS.length}</b> бүлэг. Бүлэг бүр өөр өнгө, баатартай тул суралцагч бүлгийг ялгаж санахад тусална.</li>
+          <li>Нийт <b>${CARDS.length}</b> карт <b>${GROUPS.length}</b> бүлэгт хуваагдана. Бүлэг бүр өөрийн өнгө, баатартай болохоор хүүхдүүд бүлгээ амархан санана.</li>
         </ul>
 
         <h2>Хичээлийн 5 үе шат</h2>
         <ol>
-          <li><b>Таних.</b> Картын урд талын зураасны нэрийг чангаар уншиж, дүрсийг төсөөлөн ямар үе болохыг таамаглана.</li>
-          <li><b>Шалгах.</b> Картыг эргүүлж хариугаа шалгана. Таасан бол «Мэдлээ», таагаагүй бол «Давтах» товч дарна.</li>
-          <li><b>Бататгах.</b> Интерактив дасгалууд: «Үеийг тань», «Зураасаар тань», «Үсгийг ол», «Хаана бичигдэх вэ?», «Хос олох».</li>
-          <li><b>Хэрэглэх.</b> Таньсан үеүдээ үгийн санд холбож, «Үг унших», «Үгийг монгол бичгээр ол», «Үг бүтээх» дасгал хийнэ.</li>
-          <li><b>Давтах.</b> Лейтнерийн хайрцгийн аргаар цээжлээгүй картуудаа дахин давтана. Алдсан үеүд «Ахиц» хэсэгт хадгалагдана.</li>
+          <li><b>Таних.</b> Картын урд талын зураасны нэрийг чангаар уншаад, дүрсийг нь толгойдоо зурж үзэн ямар үе болохыг таана.</li>
+          <li><b>Шалгах.</b> Картаа эргүүлж хариугаа шалгана. Таасан бол «Мэдлээ», таагаагүй бол «Давтах» дарна.</li>
+          <li><b>Бататгах.</b> Дасгалаар мэдсэнээ бататгана: «Үеийг тань», «Зураасаар тань», «Үсгийг ол», «Хаана бичигдэх вэ?», «Хос олох».</li>
+          <li><b>Хэрэглэх.</b> Таньсан үеүдээ үгтэй холбож, «Үг унших», «Үгийг монгол бичгээр ол», «Үг бүтээх» дасгал хийнэ.</li>
+          <li><b>Давтах.</b> Цээжлээгүй картуудаа Лейтнерийн хайрцгийн аргаар дахин давтана. Алдсан үеүд «Ахиц» хэсэгт цуглаж байдаг.</li>
         </ol>
 
         <h2>Лейтнерийн хайрцгийн арга</h2>
-        <p>Карт бүр 1–5 дугаартай хайрцагт байрлана. Зөв таньсан карт дараагийн хайрцагт шилжиж, буруу таньсан карт 1-р хайрцагт буцна. «Цээжлээгүй» горимд бага дугаартай хайрцгийн картууд түрүүлж гарч ирэх тул суралцагч сул мэдэж буй үеүдээ илүү олон давтана.</p>
+        <p>Карт бүр 1-ээс 5 хүртэлх дугаартай хайрцагт байрлана. Зөв таньсан карт дараагийн хайрцаг руу ахиж, буруу таньсан нь 1-р хайрцагтаа буцна. «Цээжлээгүй» горимд бага дугаартай хайрцгийн картууд түрүүлж гардаг тул сурагч сайн мэдэхгүй байгаа үеүдээ илүү олон давтдаг.</p>
 
-        <h2>Багшид зориулсан зөвлөмж (40 минутын хичээл)</h2>
+        <h2>Багш нарт: 40 минутын хичээлийн жишээ</h2>
         <table class="table">
           <thead><tr><th>Хугацаа</th><th>Үйл ажиллагаа</th></tr></thead>
           <tbody>
@@ -815,11 +815,11 @@
 
         <h2>Хэрэглэх заавар</h2>
         <ul>
-          <li>Компьютер, таблет, утсан дээр хөтчөөр нээж ашиглана. Интернэтгүй үед ч ажиллана.</li>
-          <li>Ахиц нь тухайн төхөөрөмжийн хөтөч дээр хадгалагдана.</li>
+          <li>Компьютер, таблет, утасны хөтчөөр нээгээд л ашиглана. Файлыг нь татаж аваад index.html-ийг нээвэл интернэтгүй ч ажиллана.</li>
+          <li>Ахиц тухайн төхөөрөмж дээрээ хадгалагдана. Өөр утас, компьютерт шилжихгүй.</li>
           <li>Товчлуур: <span class="kbd">Space</span> карт эргүүлэх, <span class="kbd">←</span>/<span class="kbd">→</span> шилжих, <span class="kbd">1</span>–<span class="kbd">4</span> хариулт сонгох.</li>
         </ul>
-        <p class="hint">Үгийн сангийн монгол бичгийг Noto Sans Mongolian фонтоор (SIL OFL лиценз) харуулав.</p>
+        <p class="hint">Үгийн сангийн монгол бичгийг Noto Sans Mongolian фонтоор (SIL OFL лиценз) харуулж байна.</p>
       </article>`;
   }
 
