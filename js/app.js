@@ -60,6 +60,7 @@
     main.focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', render);
+  $('.skip').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });
 
   // =========================================================
   // НҮҮР
@@ -753,9 +754,15 @@
           ${qz.map((q) => `<tr><td>${new Date(q.date).toLocaleDateString('mn-MN')}</td><td>${esc(q.label)}</td><td><b>${q.score}/${q.total}</b></td></tr>`).join('')}
           </tbody></table>` : '<div class="empty">Одоогоор дасгал хийгээгүй байна. <a href="#/practice">Дасгал эхлүүлэх</a></div>'}
       </div>
-      <div style="margin-top:20px"><button class="btn btn-bad" id="reset">Ахицыг бүрэн устгах</button></div>`;
+      <div style="margin-top:20px" id="reset-zone"><button class="btn btn-bad" id="reset">Ахицыг бүрэн устгах</button></div>`;
+    // Хөтчийн confirm() цонхыг зарим орчин хаадаг тул хуудсан дээрээ баталгаажуулна
     $('#reset').onclick = () => {
-      if (confirm('Бүх ахиц (цээжилсэн карт, дасгалын түүх) устах болно. Үргэлжлүүлэх үү?')) { Store.reset(); toast('Ахицыг устгалаа'); render(); }
+      $('#reset-zone').innerHTML = `<div class="note" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span class="grow">Бүх ахиц (цээжилсэн карт, дасгалын түүх) устах болно. Үргэлжлүүлэх үү?</span>
+        <button class="btn btn-bad" id="reset-yes">Тийм, устгах</button><button class="btn" id="reset-no">Болих</button></div>`;
+      $('#reset-yes').onclick = () => { Store.reset(); toast('Ахицыг устгалаа'); render(); };
+      $('#reset-no').onclick = render;
+      $('#reset-no').focus();
     };
   }
 
