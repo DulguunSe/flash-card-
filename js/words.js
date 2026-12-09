@@ -22,7 +22,7 @@ const WORDS = [
   ['загас', 'ᠵᠢᠭᠠᠰᠤ', 'jiγasu', '🐟', 'animal'],
   ['шувуу', 'ᠰᠢᠪᠠᠭᠤ', 'sibaγu', '🐦', 'animal'],
   ['мал', 'ᠮᠠᠯ', 'mal', '🐂', 'animal'],
-  ['мод', 'ᠮᠣᠳᠣ', 'modu', '🌳', 'nature'],
+  ['мод', 'ᠮᠣᠳᠤ', 'modu', '🌳', 'nature'],
   ['ус', 'ᠤᠰᠤ', 'usu', '💧', 'nature'],
   ['гал', 'ᠭᠠᠯ', 'γal', '🔥', 'nature'],
   ['нар', 'ᠨᠠᠷᠠ', 'nara', '☀️', 'nature'],
@@ -58,7 +58,7 @@ const WORDS = [
   ['малгай', 'ᠮᠠᠯᠠᠭᠠᠢ', 'malaγai', '🧢', 'clothes'],
   ['гутал', 'ᠭᠣᠲᠤᠯ', 'γutul', '👢', 'clothes'],
   ['хот', 'ᠬᠣᠲᠠ', 'qota', '🏙️', 'other'],
-  ['сайн', 'ᠰᠠᠢᠨ', 'sain', '👍', 'other'],
+  ['сайн', 'ᠰᠠᠶᠢᠨ', 'sayin', '👍', 'other'],
   ['монгол', 'ᠮᠣᠩᠭᠣᠯ', 'mongγol', '🇲🇳', 'other'],
 ].map(([cyr, mong, latin, emoji, cat], i) => ({ id: i + 1, cyr, mong, latin, emoji, cat, pieces: splitPieces(mong) }));
 

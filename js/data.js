@@ -170,6 +170,34 @@ const RAW = [
 
 const pad = (n) => String(n).padStart(3, '0');
 
+// Карт бүрийн үсгийг Unicode-оор илэрхийлнэ (нээлттэй Noto Sans Mongolian фонтоор зурагдана).
+// Үеийн гийгүүлэгч + эгшгийг авч, үгийн байрлалын хэлбэрийг ZWJ (U+200D)-ээр гаргана.
+// Тусгай хэлбэрүүд: MVS (U+180E) — адгийн тусгаарлагдсан «а» (цацлага).
+const ZWJ = '\u200D';
+const MVS = '\u180E';
+const CONS = { М: 'ᠮ', Н: 'ᠨ', Л: 'ᠯ', Р: 'ᠷ', Й: 'ᠶ', Г: 'ᠭ', Х: 'ᠬ', Б: 'ᠪ', Д: 'ᠳ', Т: 'ᠲ', С: 'ᠰ', Ш: 'ᠱ', Ц: 'ᠴ', Ч: 'ᠴ', З: 'ᠵ', Ж: 'ᠵ' };
+const VOWEL = { a: 'ᠠ', i: 'ᠢ', o: 'ᠣ', ox: 'ᠣ', oe: 'ᠥ' };
+const CARD_TEXT = { // тусгай тохиолдлууд: дугаар → Unicode мөр (байрлалын ZWJ-тэй)
+  10: MVS + 'ᠠ', // тусгаарлагдсан адгийн «а» (цацлага)
+  25: ZWJ + 'ᠨ' + MVS + 'ᠠ',
+  36: ZWJ + 'ᠯ' + MVS + 'ᠠ',
+  // Эр үгийн «г»-ийн давхар дусалтай хэлбэр (үгийн дунд/адагт контекстгүй тул FVS-ээр заана)
+  59: ZWJ + 'ᠭ\u180Bᠠ' + ZWJ,
+  60: ZWJ + 'ᠭ\u180D' + MVS + 'ᠠ',
+  66: ZWJ + 'ᠭ\u180Bᠣ' + ZWJ,
+  67: ZWJ + 'ᠭ\u180Bᠣ',
+  71: ZWJ + 'ᠬ' + MVS + 'ᠠ',
+  90: ZWJ + 'ᠳᠥ\u180B' + ZWJ, // FVS1: эхний үеийн «ө»-ийн шилбэтэй хэлбэр
+};
+function cardText(id, group, pos, sound, vclass) {
+  if (CARD_TEXT[id]) return CARD_TEXT[id];
+  let t;
+  if (group === 'vowel') t = { А: 'ᠠ', О: 'ᠣ', Ө: 'ᠥ', И: 'ᠢ' }[sound[0]];
+  else t = CONS[sound[0]] + (sound.startsWith('Гэ') ? 'ᠡ' : VOWEL[vclass]);
+  const p = pos[0];
+  return p === 's' ? t + ZWJ : p === 'm' ? ZWJ + t + ZWJ : ZWJ + t;
+}
+
 const CARDS = RAW.map(([id, group, pos, sound, strokes, vclass, note]) => ({
   id,
   group,
@@ -180,7 +208,7 @@ const CARDS = RAW.map(([id, group, pos, sound, strokes, vclass, note]) => ({
   note: note || '',
   front: `assets/cards/${pad(id)}f.webp`,
   back: `assets/cards/${pad(id)}b.webp`,
-  glyph: `assets/glyphs/g${pad(id)}.webp`,
+  text: cardText(id, group, pos, sound, vclass),
 }));
 
 const cardById = (id) => CARDS.find((c) => c.id === id);

@@ -37,7 +37,16 @@
     return { name: parts[0] || '', arg: parts[1], query: new URLSearchParams(q) };
   }
   const go = (h) => { location.hash = h; };
-  const glyphImg = (c, cls = '') => `<img class="${cls}" src="${c.glyph}" alt="${esc(cardLabel(c))}" loading="lazy">`;
+  // Үсгийг Unicode + нээлттэй Noto Sans Mongolian фонтоор зурна
+  const glyphImg = (c, cls = '') => `<span class="mong glyph ${cls}" lang="mn-Mong" role="img" aria-label="${esc(cardLabel(c))}">${esc(c.text)}</span>`;
+  // Үеийг кирилл үсгээр нэрлэх (жишээ нь ᠲᠣ → «То»)
+  const pieceName = (t) => {
+    const C = { 'ᠮ': 'М', 'ᠨ': 'Н', 'ᠯ': 'Л', 'ᠷ': 'Р', 'ᠶ': 'Й', 'ᠭ': 'Г', 'ᠬ': 'Х', 'ᠪ': 'Б', 'ᠳ': 'Д', 'ᠲ': 'Т', 'ᠰ': 'С', 'ᠱ': 'Ш', 'ᠴ': 'Ч', 'ᠵ': 'Ж', 'ᠩ': 'Нг' };
+    const V = { 'ᠠ': 'а', 'ᠡ': 'э', 'ᠢ': 'и', 'ᠣ': 'о', 'ᠤ': 'у', 'ᠥ': 'ө', 'ᠦ': 'ү' };
+    const [c, v] = [...t];
+    if (!v) return V[c] ? V[c].toUpperCase() : `${C[c] || c} (гийгүүлэгч)`;
+    return (C[c] || c) + V[v];
+  };
   const mong = (text, cls = '') => `<span class="mong ${cls}" lang="mn-Mong">${esc(text)}</span>`;
 
   // ---------- Чиглүүлэгч ----------
@@ -693,15 +702,14 @@
           <h1 style="margin-top:8px">${esc(w.cyr)}</h1>
           <p class="muted">Галиг: <i>${esc(w.latin)}</i> · ${esc(WORD_CATEGORIES.find((c) => c.key === w.cat).label)}</p>
           <h2>Ямар үеүдээс бүтсэн бэ?</h2>
-          <p class="small muted">Энэ үгийг флаш картын үеүдэд хуваалаа. Үе дээр дарвал тэр карт нь нээгдэнэ.</p>
+          <p class="small muted">Энэ үгийг флаш картын үеүдэд хуваалаа. Картын дугаартай үе дээр дарвал тэр карт нь нээгдэнэ.</p>
           <div class="piece-row">
             ${w.pieces.map((p) => {
               const c = p.card ? cardById(p.card) : null;
-              const inner = `${mong(pieceForm(p.text, p.pos))}${c ? glyphImg(c) : ''}<div><b>${c ? esc(c.sound) : 'Гийгүүлэгч'}</b><small>үгийн ${POS_SHORT[p.pos]}</small></div>`;
+              const inner = `${mong(pieceForm(p.text, p.pos))}<div><b>${esc(pieceName(p.text))}</b><small>үгийн ${POS_SHORT[p.pos]}${c ? ` · карт №${c.id}` : ''}</small></div>`;
               return c ? `<a class="piece-card" href="#/cards?ids=${c.id}">${inner}</a>` : `<div class="piece-card">${inner}</div>`;
             }).join('')}
           </div>
-          <p class="hint" style="margin-top:16px">Зүүн талынх нь компьютерийн фонт, баруун талынх нь флаш картын зураг. Бичгийн хэв маяг нь жаахан өөр харагдаж магадгүй, санаа зоволтгүй.</p>
         </div>
       </div>`;
   }
@@ -813,13 +821,19 @@
         <h2>Бүлэг тус бүрийн картын тоо</h2>
         <table class="table" style="max-width:320px"><thead><tr><th>Бүлэг</th><th>Карт</th></tr></thead><tbody>${counts}</tbody></table>
 
+        <h2>Утсаараа нээх</h2>
+        <div class="qr-row">
+          <img class="qr" src="assets/img/qr.png" width="180" height="180" alt="flash-card-lilac.vercel.app сайтын QR код">
+          <p>Утасныхаа камераар QR кодыг уншуулаад сайтыг шууд нээгээрэй. Хичээл дээр проектороор харуулахад тохиромжтой.<br><a href="https://flash-card-lilac.vercel.app" target="_blank" rel="noopener">flash-card-lilac.vercel.app</a></p>
+        </div>
+
         <h2>Хэрэглэх заавар</h2>
         <ul>
           <li>Компьютер, таблет, утасны хөтчөөр нээгээд л ашиглана. Файлыг нь татаж аваад index.html-ийг нээвэл интернэтгүй ч ажиллана.</li>
           <li>Ахиц тухайн төхөөрөмж дээрээ хадгалагдана. Өөр утас, компьютерт шилжихгүй.</li>
           <li>Товчлуур: <span class="kbd">Space</span> карт эргүүлэх, <span class="kbd">←</span>/<span class="kbd">→</span> шилжих, <span class="kbd">1</span>–<span class="kbd">4</span> хариулт сонгох.</li>
         </ul>
-        <p class="hint">Үгийн сангийн монгол бичгийг Noto Sans Mongolian фонтоор (SIL OFL лиценз) харуулж байна.</p>
+        <p class="hint">Монгол бичгийн бүх үсэг, үгийг Unicode стандартаар бичиж, нээлттэй Noto Sans Mongolian фонтоор (SIL OFL лиценз) зурж байна.</p>
       </article>`;
   }
 
